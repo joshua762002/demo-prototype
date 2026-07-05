@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CommutAI — Role Select</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="selection-shell">
+    <div class="selection-card">
+      <div class="selection-brand">
+        <div class="selection-mark"><i class="fa-solid fa-bus-simple"></i></div>
+        <h1>CommutAI</h1>
+        <p>Choose your role to continue</p>
+      </div>
+
+      <div class="selection-grid">
+        <button class="role-card" data-role="conductor" data-target="conductor/index.html">
+          <span class="role-icon"><i class="fa-solid fa-chalkboard-user"></i></span>
+          <strong>Conductor</strong>
+          <small>Manage ticketing and boarding</small>
+        </button>
+
+        <button class="role-card" data-role="driver" data-target="driver/index.html">
+          <span class="role-icon"><i class="fa-solid fa-user-tie"></i></span>
+          <strong>Driver</strong>
+          <small>View route, schedule and trip controls</small>
+        </button>
+
+        <button class="role-card" data-role="passenger" data-target="passenger/index.html">
+          <span class="role-icon"><i class="fa-solid fa-hands-user"></i></span>
+          <strong>Passenger</strong>
+          <small>Explore routes and ticket info</small>
+        </button>
+
+        <button class="role-card" data-role="system-ad" data-target="system-ad/index.html">
+          <span class="role-icon"><i class="fa-solid fa-server"></i></span>
+          <strong>System Admin</strong>
+          <small>Admin console for system-wide settings</small>
+        </button>
+
+        <button class="role-card" data-role="terminal-ad" data-target="terminal-ad/index.html">
+          <span class="role-icon"><i class="fa-solid fa-terminal"></i></span>
+          <strong>Terminal Admin</strong>
+          <small>Monitor terminal operations and analytics</small>
+        </button>
+      </div>
+    </div>
+  </main>
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

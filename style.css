@@ -1,0 +1,101 @@
+* {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: 'Manrope', sans-serif;
+  background: radial-gradient(circle at top, #5d6dff 0%, #1b2347 52%, #101525 100%);
+  color: #eef2ff;
+}
+body {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.selection-shell {
+  width: min(1040px, 100%);
+}
+.selection-card {
+  background: rgba(16, 22, 37, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.25);
+}
+.selection-brand {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.selection-mark {
+  width: 82px;
+  height: 82px;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.selection-mark i {
+  font-size: 32px;
+  color: #8aa9ff;
+}
+.selection-brand h1 {
+  margin: 0;
+  font-size: clamp(2rem, 2.8vw, 3rem);
+  letter-spacing: -0.04em;
+}
+.selection-brand p {
+  margin: 0;
+  color: #c8d1ff;
+}
+.selection-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.role-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  padding: 24px;
+  color: inherit;
+  text-align: left;
+  display: grid;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+.role-card:hover,
+.role-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(138, 169, 255, 0.75);
+  background: rgba(77, 95, 254, 0.16);
+  outline: none;
+}
+.role-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.role-icon i {
+  font-size: 20px;
+  color: #dbe5ff;
+}
+.role-card strong {
+  font-size: 1.05rem;
+}
+.role-card small {
+  color: #b8c2e0;
+}
+@media (max-width: 520px) {
+  .selection-card {
+    padding: 22px;
+  }
+}

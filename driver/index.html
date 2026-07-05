@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CommutAI — Driver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="device">
+  <div class="notch"></div>
+  <div class="app" id="app">
+
+    <!-- ============ SPLASH ============ -->
+    <section class="screen splash active" data-screen="splash">
+      <div class="splash-glow"></div>
+      <div class="splash-mark">
+        <div class="splash-ring"></div>
+        <i class="fa-solid fa-bus-simple"></i>
+      </div>
+      <h1 class="splash-title">Commut<span>AI</span></h1>
+      <p class="splash-sub">Driver App · Manolo Fortich Transit</p>
+      <div class="splash-loader"><span></span></div>
+    </section>
+
+    <!-- ============ LOGIN ============ -->
+    <section class="screen" data-screen="login">
+      <div class="auth-hero">
+        <div class="auth-badge"><i class="fa-solid fa-id-card-clip"></i></div>
+        <h2>Driver Login</h2>
+        <p>CommutAI Crew Access</p>
+      </div>
+      <form class="auth-form" data-nav="dashboard" data-toast="Logged in · Ready for shift">
+        <label class="field"><span>Employee ID</span><input type="text" value="DRV-00201"></label>
+        <label class="field"><span>Password</span><input type="password" value="••••••••"></label>
+        <button type="submit" class="btn-primary">Log in</button>
+      </form>
+      <p class="auth-guard"><i class="fa-solid fa-shield-halved"></i> LGU‑verified crew account</p>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="screen" data-screen="dashboard">
+      <header class="dash-header">
+        <div>
+          <p class="greet">Good day, Driver</p>
+          <h2 id="dash-name">Ricardo Ramos</h2>
+        </div>
+        <button class="avatar-btn" data-nav="profile">RR</button>
+      </header>
+
+      <div class="id-card glass">
+        <div class="id-card-row">
+          <span class="pill" id="trip-status-pill"><i class="fa-solid fa-circle blink"></i> Waiting</span>
+          <span class="id-card-plate">Plate <span id="dash-plate">KRT‑2291</span></span>
+        </div>
+        <div class="dashboard-tag-row">
+          <span class="waiting-pill" id="waiting-badge-dashboard">0 waiting</span>
+        </div>
+        <h3 id="dash-bus">Bus 014</h3>
+        <div class="id-card-meta">
+          <span><i class="fa-solid fa-route"></i> <span id="dash-route">Manolo Fortich ⇄ Agora</span></span>
+          <span><i class="fa-solid fa-location-dot"></i> <span id="dash-terminal">Manolo Fortich Central Terminal</span></span>
+        </div>
+        <div class="id-card-next">
+          <span>Next departure</span>
+          <strong id="dash-next-departure">2:10 PM</strong>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Passengers</span>
+          <span class="stat-value" id="dash-passengers">0</span>
+          <i class="fa-solid fa-users stat-icon"></i>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Seats free</span>
+          <span class="stat-value" id="dash-seats">25</span>
+          <i class="fa-solid fa-chair stat-icon"></i>
+        </div>
+        <div class="stat-card stat-card--standing">
+          <span class="stat-label">Standing</span>
+          <span class="stat-value" id="dash-standing">0</span>
+          <i class="fa-solid fa-person stat-icon"></i>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Today's trips</span>
+          <span class="stat-value" id="dash-trips">2</span>
+          <i class="fa-solid fa-route stat-icon"></i>
+        </div>
+      </div>
+      <div class="mini-card-grid">
+        <div class="mini-card glass" id="waiting-passenger-card">
+          <span class="section-label">Next waiting passenger</span>
+          <h4 id="waiting-passenger-name">No waiting passengers</h4>
+          <p id="waiting-passenger-stop">No active request</p>
+        </div>
+      </div>
+      <div class="action-grid">
+        <button class="action-tile action-tile--primary" id="btn-start-trip" data-nav="starttrip">
+          <i class="fa-solid fa-play"></i><span>Start Trip</span>
+        </button>
+        <button class="action-tile" id="btn-end-trip" data-toast="No active trip to end" disabled>
+          <i class="fa-solid fa-flag-checkered"></i><span>End Trip</span>
+        </button>
+        <button class="action-tile" data-nav="navigation"><i class="fa-solid fa-diagram-project"></i><span>Route Info</span></button>
+        <button class="action-tile" data-nav="passengers"><i class="fa-solid fa-clipboard-user"></i><span>Passenger Overview</span></button>
+        <button class="action-tile action-tile--danger" data-nav="emergency"><i class="fa-solid fa-triangle-exclamation"></i><span>Emergency</span></button>
+        <button class="action-tile" data-nav="notifications"><i class="fa-solid fa-bell"></i><span>Notifications</span></button>
+      </div>
+    </section>
+
+    <!-- ============ START TRIP ============ -->
+    <section class="screen" data-screen="starttrip">
+      <div class="topbar">
+        <button class="icon-btn" data-nav="dashboard"><i class="fa-solid fa-arrow-left"></i></button>
+        <h3>Start trip</h3><span></span>
+      </div>
+      <div class="trip-detail-card glass">
+        <div class="trip-line">
+          <div class="trip-dot trip-dot--start"></div>
+          <div><p class="trip-place">Manolo Fortich Terminal</p><p class="trip-time">Departure terminal</p></div>
+        </div>
+        <div class="trip-connector"></div>
+        <div class="trip-line">
+          <div class="trip-dot trip-dot--end"></div>
+          <div><p class="trip-place">Agora Terminal, Cagayan de Oro</p><p class="trip-time">Destination terminal</p></div>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-chip"><span>Route</span><strong>MF ⇄ CDO</strong></div>
+        <div class="info-chip"><span>Est. travel</span><strong>55 min</strong></div>
+        <div class="info-chip"><span>Est. arrival</span><strong id="st-eta-clock">3:05 PM</strong></div>
+        <div class="info-chip"><span>Distance</span><strong>28.4 km</strong></div>
+        <div class="info-chip"><span>Vehicle</span><strong>Bus 014</strong></div>
+        <div class="info-chip"><span>Conductor</span><strong>M. Uy</strong></div>
+      </div>
+      <div class="pretrip-checklist">
+        <p class="settings-label">Pre-departure checklist</p>
+        <label class="check-row"><input type="checkbox" checked><span>Vehicle inspection completed</span></label>
+        <label class="check-row"><input type="checkbox" checked><span>Conductor on board</span></label>
+      </div>
+      <button class="btn-primary" id="confirm-start-trip">Confirm &amp; start trip</button>
+    </section>
+
+    <!-- ============ ACTIVE TRIP ============ -->
+    <section class="screen" data-screen="activetrip">
+      <div class="topbar topbar--light">
+        <button class="icon-btn" data-nav="dashboard"><i class="fa-solid fa-arrow-left"></i></button>
+        <h3>Active trip</h3><span></span>
+      </div>
+      <div class="active-map">
+        <svg viewBox="0 0 320 200" class="active-svg">
+          <path id="active-path" d="M20,170 C 80,60 140,180 190,80 S 300,40 300,20" />
+          <circle id="active-bus" cx="20" cy="170" r="8"></circle>
+        </svg>
+        <div class="active-pin active-pin--start"><i class="fa-solid fa-flag"></i></div>
+        <div class="active-pin active-pin--end"><i class="fa-solid fa-flag-checkered"></i></div>
+      </div>
+      <div class="active-sheet glass">
+        <div class="active-sheet-head">
+          <span class="pill pill-live"><i class="fa-solid fa-circle blink"></i> In Transit</span>
+          <span class="active-timer" id="trip-timer">00:00</span>
+        </div>
+        <div class="progress-track progress-track--lg"><div class="progress-fill" id="active-progress" style="width:0%"></div></div>
+        <div class="active-caption">
+          <span id="active-location">Departing terminal</span>
+          <span id="active-nextstop">Next: Alae Junction</span>
+        </div>
+        <div class="active-stats-grid">
+          <div class="active-stat"><span>ETA</span><strong id="active-eta">55 min</strong></div>
+          <div class="active-stat"><span>Distance left</span><strong id="active-distance">28.4 km</strong></div>
+          <div class="active-stat"><span>Speed</span><strong id="active-speed">0 km/h</strong></div>
+          <div class="active-stat"><span>Occupancy</span><strong id="active-occupancy">0%</strong></div>
+          <div class="active-stat"><span>Passengers</span><strong id="active-passengers">0</strong></div>
+          <div class="active-stat"><span>Traffic</span><strong id="active-traffic">Light</strong></div>
+        </div>
+        <div class="waiting-card glass" id="waiting-panel-active">
+          <div class="waiting-card-head">
+            <div>
+              <span class="section-label">Passengers waiting</span>
+              <h4>Requests en route</h4>
+            </div>
+            <span class="waiting-badge" id="waiting-count-active">0 waiting</span>
+          </div>
+          <div class="waiting-list" id="waiting-list-active"></div>
+        </div>
+
+        <button class="btn-block-danger" id="btn-end-trip-2"><i class="fa-solid fa-flag-checkered"></i> End trip</button>
+      </div>
+    </section>
+
+    <!-- ============ ROUTE NAVIGATION ============ -->
+    <section class="screen" data-screen="navigation">
+      <div class="topbar">
+        <button class="icon-btn" data-nav="dashboard"><i class="fa-solid fa-arrow-left"></i></button>
+        <h3>Route navigation</h3><span></span>
+      </div>
+      <div class="nav-map">
+        <svg viewBox="0 0 320 220" class="nav-svg">
+          <path id="nav-path" d="M20,30 C 90,30 60,120 140,120 S 220,190 300,190" />
+          <circle id="nav-bus" cx="20" cy="30" r="8"></circle>
+        </svg>
+      </div>
+      <div class="nav-progress-row">
+        <span>Route progress</span>
+        <strong id="nav-progress-pct">0%</strong>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="nav-progress-bar" style="width:0%"></div></div>
+
+      <div class="stop-list" id="nav-stop-list"></div>
+    </section>
+
+    <!-- ============ PASSENGER OVERVIEW ============ -->
+    <section class="screen" data-screen="passengers">
+      <div class="topbar">
+        <button class="icon-btn" data-nav="dashboard"><i class="fa-solid fa-arrow-left"></i></button>
+        <h3>Passenger overview</h3><span></span>
+      </div>
+      <div class="monitor-grid-sm">
+        <div class="monitor-card-sm"><span>Total</span><strong id="ov-total">35</strong></div>
+        <div class="monitor-card-sm"><span>Checked-in</span><strong id="ov-checked">0</strong></div>
+        <div class="monitor-card-sm"><span>Seats free</span><strong id="ov-seats">25</strong></div>
+        <div class="monitor-card-sm"><span>Occupancy</span><strong id="ov-occupancy">0%</strong></div>
+      </div>
+      <div class="monitor-grid-sm">
+        <div class="monitor-card-sm monitor-card-sm--alt"><span>Seniors</span><strong id="ov-seniors">0</strong></div>
+        <div class="monitor-card-sm monitor-card-sm--alt"><span>Students</span><strong id="ov-students">0</strong></div>
+        <div class="monitor-card-sm monitor-card-sm--alt"><span>Regular</span><strong id="ov-regular">0</strong></div>
+      </div>
+      <div class="search-bar"><i class="fa-solid fa-magnifying-glass"></i><input id="passenger-search" placeholder="Search passenger name"></div>
+      <div class="passenger-list" id="passenger-list"></div>
+    </section>
+
+    <!-- ============ NOTIFICATIONS ============ -->
+    <section class="screen" data-screen="notifications">
+      <div class="topbar">
+        <button class="icon-btn" data-nav="dashboard"><i class="fa-solid fa-arrow-left"></i></button>
+        <h3>Notifications</h3><span></span>
+      </div>
+      <div class="notif-list" id="notif-list"></div>
+    </section>
+
+    <!-- ============ EMERGENCY REPORT ============ -->
+    <section class="screen" data-screen="emergency">
+      <div class="topbar">
+        <button class="icon-btn" data-nav="dashboard"><i class="fa-solid fa-arrow-left"></i></button>
+        <h3>Emergency report</h3><span></span>
+      </div>
+      <p class="emergency-copy">Select the type of emergency. This will alert the Terminal Administrator immediately with your current location.</p>
+      <div class="emergency-grid">
+        <button class="emergency-tile" data-emergency="Vehicle Breakdown"><i class="fa-solid fa-car-burst"></i><span>Vehicle Breakdown</span></button>
+        <button class="emergency-tile" data-emergency="Accident"><i class="fa-solid fa-truck-medical"></i><span>Accident</span></button>
+        <button class="emergency-tile" data-emergency="Medical Emergency"><i class="fa-solid fa-kit-medical"></i><span>Medical Emergency</span></button>
+        <button class="emergency-tile" data-emergency="Road Closure"><i class="fa-solid fa-road-barrier"></i><span>Road Closure</span></button>
+        <button class="emergency-tile" data-emergency="Security Concern"><i class="fa-solid fa-user-shield"></i><span>Security Concern</span></button>
+      </div>
+    </section>
+
+    <!-- ============ TRIP HISTORY ============ -->
+    <section class="screen" data-screen="history">
+      <div class="topbar">
+        <button class="icon-btn" data-nav="dashboard"><i class="fa-solid fa-arrow-left"></i></button>
+        <h3>Trip history</h3><span></span>
+      </div>
+      <div class="search-bar"><i class="fa-solid fa-magnifying-glass"></i><input id="history-search" placeholder="Search by route"></div>
+      <div class="filter-row">
+        <button class="filter-chip active" data-hfilter="all">All</button>
+        <button class="filter-chip" data-hfilter="today">Today</button>
+        <button class="filter-chip" data-hfilter="week">This week</button>
+      </div>
+      <div class="history-list" id="history-list"></div>
+    </section>
+
+    <!-- ============ PROFILE ============ -->
+    <section class="screen" data-screen="profile">
+      <div class="profile-header">
+        <button class="icon-btn icon-btn--onlight" data-nav="dashboard"><i class="fa-solid fa-arrow-left"></i></button>
+        <div class="profile-avatar">RR</div>
+        <h3>Ricardo Ramos</h3>
+        <p>Driver · DRV‑00201</p>
+      </div>
+      <div class="profile-fields">
+        <div class="profile-field"><span>Assigned vehicle</span><strong>Bus 014 · KRT‑2291</strong></div>
+        <div class="profile-field"><span>Contact number</span><strong>0917 234 5678</strong></div>
+        <div class="profile-field"><span>License number</span><strong>N01‑23‑456789</strong></div>
+        <div class="profile-field"><span>License expiration</span><strong>Aug 14, 2028</strong></div>
+        <div class="profile-field"><span>Years of service</span><strong>6 years</strong></div>
+      </div>
+      <div class="profile-menu">
+        <button class="menu-item"><i class="fa-solid fa-user-pen"></i><span>Edit profile</span><i class="fa-solid fa-chevron-right"></i></button>
+        <button class="menu-item"><i class="fa-solid fa-lock"></i><span>Change password</span><i class="fa-solid fa-chevron-right"></i></button>
+        <button class="menu-item" data-nav="history"><i class="fa-solid fa-clock-rotate-left"></i><span>Trip history</span><i class="fa-solid fa-chevron-right"></i></button>
+        <button class="menu-item" data-nav="settings"><i class="fa-solid fa-gear"></i><span>Settings</span><i class="fa-solid fa-chevron-right"></i></button>
+        <button class="menu-item menu-item--danger" data-logout="true" data-toast="Logged out"><i class="fa-solid fa-right-from-bracket"></i><span>Log out</span><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="screen" data-screen="settings">
+      <div class="topbar">
+        <button class="icon-btn" data-nav="profile"><i class="fa-solid fa-arrow-left"></i></button>
+        <h3>Settings</h3><span></span>
+      </div>
+      <div class="settings-group">
+        <p class="settings-label">Preferences</p>
+        <div class="settings-row"><span><i class="fa-solid fa-moon"></i> Dark mode</span><label class="switch"><input type="checkbox" id="dark-toggle"><span class="slider"></span></label></div>
+        <div class="settings-row"><span><i class="fa-solid fa-bell"></i> Notifications</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+        <div class="settings-row"><span><i class="fa-solid fa-language"></i> Language</span>
+          <select class="mini-select">
+            <option>English</option>
+            <option>Filipino</option>
+            <option>Binisaya</option>
+          </select>
+        </div>
+        <div class="settings-row"><span><i class="fa-solid fa-text-height"></i> Font size</span>
+          <select class="mini-select" id="font-size-select">
+            <option value="14">Small</option>
+            <option value="16" selected>Medium</option>
+            <option value="18">Large</option>
+          </select>
+        </div>
+      </div>
+      <div class="settings-group">
+        <p class="settings-label">Support</p>
+        <div class="settings-row"><span><i class="fa-solid fa-circle-info"></i> About system</span><i class="fa-solid fa-chevron-right"></i></div>
+        <div class="settings-row"><span><i class="fa-solid fa-life-ring"></i> Help &amp; support</span><i class="fa-solid fa-chevron-right"></i></div>
+        <div class="settings-row"><span><i class="fa-solid fa-code-branch"></i> App version</span><strong>1.0.0</strong></div>
+      </div>
+      <button class="btn-block-danger" data-logout="true" data-toast="Logged out"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+    </section>
+
+    <!-- ============ BOTTOM NAV ============ -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-item active" data-nav="dashboard"><i class="fa-solid fa-house"></i><span>Home</span></button>
+      <button class="nav-item" data-nav="navigation"><i class="fa-solid fa-diagram-project"></i><span>Route</span></button>
+      <button class="nav-item" data-nav="notifications"><i class="fa-solid fa-bell"></i><span>Alerts</span><span class="nav-badge" id="nav-badge">3</span></button>
+      <button class="nav-item" data-nav="profile"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+    </nav>
+
+    <!-- ============ EMERGENCY CONFIRM MODAL ============ -->
+    <div class="modal-overlay" id="emergency-modal">
+      <div class="modal-card">
+        <div class="modal-alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h3>Report <span id="emergency-type-label">emergency</span>?</h3>
+        <div class="modal-detail-list">
+          <div class="modal-detail-row"><span>Emergency type</span><strong id="emergency-detail-type">—</strong></div>
+          <div class="modal-detail-row"><span>Current location</span><strong id="emergency-detail-location">—</strong></div>
+          <div class="modal-detail-row"><span>Timestamp</span><strong id="emergency-detail-time">—</strong></div>
+          <div class="modal-detail-row"><span>Driver</span><strong id="emergency-detail-driver">Ricardo Ramos</strong></div>
+          <div class="modal-detail-row"><span>Assigned bus</span><strong id="emergency-detail-bus">Bus 014</strong></div>
+        </div>
+        <button class="btn-block-danger" id="emergency-confirm"><i class="fa-solid fa-paper-plane"></i> Send report</button>
+        <button class="btn-ghost-block" id="emergency-cancel">Cancel</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="emergency-sent-modal">
+      <div class="modal-card modal-card--success">
+        <div class="modal-alert-icon modal-alert-icon--success"><i class="fa-solid fa-circle-check"></i></div>
+        <h3>Report sent</h3>
+        <p class="modal-copy">Emergency report successfully sent to Terminal Administrator.</p>
+        <button class="btn-primary" id="emergency-close">Close</button>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script src="../auth.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
